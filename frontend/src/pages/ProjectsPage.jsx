@@ -1,10 +1,17 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import Ticker from "../components/Ticker";
 import Footer from "../components/Footer";
 import ChatbotDrawer from "../components/ChatbotDrawer";
 import { sound } from "../utils/audio";
+import { useTheme } from "../context/ThemeContext";
 
 const fullStackProjects = [
+  {
+    id: "lingoblob", category: "frontend", title: "LINGOBLOB", subtitle: "LANGUAGE LEARNING APP",
+    tech: ["Spanish Lessons", "Flashcards", "AI Tutor"], year: "2026", url: "https://github.com/charlie22-dev/languangeApp.git", host: "github.com/charlie22-dev", actionLabel: "VIEW SOURCE",
+    accent: "#5965c7", image: "/images/Lingoblobdark.webp", lightImage: "/images/Lingobloblight.webp", imageFit: "contain",
+    desc: "Learn Spanish through playful lessons, flashcard reviews, speaking practice, and an AI tutor. Track daily goals, learning streaks, and progress in one app."
+  },
   {
     id: "mimalicious",category: "frontend",title: "MIMALICIOUS BURGER HOUSE",subtitle: "HIGH-END RESTAURANT WEB APP",
     tech: ["HTML5","CSS3","JavaScript","Responsive UI"],year: "2026",url: "https://charlie22-dev.github.io/newproflect/",host: "charlie22-dev.github.io",
@@ -32,30 +39,41 @@ const fullStackProjects = [
     id: "Sndrapark", category: "fullstack", title: "SNDRAPARK", subtitle: "Web-Based Smart Parking Reservation System",
     tech: ["Php", "HTML5", "CSS3", "C++", "Arduino", "Mysql"], year: "2026", url: "https://github.com/charlie22-dev/sndara_for_caps.git", host: "charlie22-dev.github.io",
     accent: "#0000, #FFFF", image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=80", desc: "A parking reservation platform for a multi-floor car park. A driver reserves a specific bay before arriving and gets a barcode pass."
+  },
+  {
+   id: "Aura", category: "fullstack", title: "AURA: ", subtitle: "Emergency app for disasters", 
+   tech: ["Django", "React.js", "Tailwind CSS", "Disaster Api" ], year: "2026", url:" ", host: "charlie22-dev.github.io",
+   accent: "#ff4502", image: null, desc: "A Realtime Disaster Tracking System."
+  },
+  {
+    id: "AI Impact analysis", category: "backend", title: "AI Impact analysis for 2030 Machine learning", subtitle: ""
   }
 ];
 
 function ProjectCard({ project }) {
+  const { isDark } = useTheme();
+  const previewImage = !isDark && project.lightImage ? project.lightImage : project.image;
+
   return (
     <div
       onClick={() => { sound.playClick(); if (project.url) window.open(project.url, "_blank"); }}
       onMouseEnter={() => sound.playHover()}
-      className="group cursor-pointer flex flex-col justify-between bg-[#0e0e0e] rounded-2xl overflow-hidden border-2 border-[#1c1c1c] hover:border-[#c2ff01] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_35px_rgba(194,255,1,0.18)]"
+      className={`group ${project.url ? "cursor-pointer" : "cursor-default"} flex flex-col justify-between bg-[#0e0e0e] rounded-2xl overflow-hidden border-2 border-[#1c1c1c] hover:border-[#c2ff01] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_35px_rgba(194,255,1,0.18)]`}
     >
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#070707] border-b border-[#222]">
-        {project.image
-          ? <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out brightness-90 group-hover:brightness-100" loading="lazy" />
+        {previewImage
+          ? <img src={previewImage} alt={project.id === "lingoblob" ? "LingoBlob app preview showing Spanish lessons, flashcards, speaking practice, AI chat, and learning progress" : project.title} className={`w-full h-full ${project.imageFit === "contain" ? "object-contain" : "object-cover object-top group-hover:scale-105"} transition-transform duration-500 ease-out brightness-90 group-hover:brightness-100`} loading="lazy" />
           : <div className="w-full h-full bg-[#111] flex items-center justify-center font-silkscreen text-xs text-white/30 tracking-widest">NO PREVIEW</div>
         }
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
+        {project.imageFit !== "contain" && <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />}
         <div className="absolute top-3 inset-x-3 flex items-center justify-between z-10 pointer-events-none">
           <span className="font-silkscreen text-[9px] font-bold px-2.5 py-1 rounded shadow-md uppercase tracking-wider text-white" style={{ backgroundColor: project.accent || "#ff4502" }}>{project.category}</span>
           <span className="font-silkscreen text-[9px] font-bold px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-white/20 text-[#c2ff01]">● {project.year}</span>
         </div>
-        <div className="absolute inset-x-0 bottom-0 z-20 transform translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out bg-[#c2ff01] text-black px-4 py-2.5 flex items-center justify-between font-silkscreen text-xs font-bold shadow-[0_-4px_20px_rgba(194,255,1,0.4)]">
-          <div className="flex items-center gap-2"><span className="animate-pulse">►</span><span className="tracking-wider">VISIT LIVE APP</span></div>
+        {project.url && <div className="absolute inset-x-0 bottom-0 z-20 transform translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out bg-[#c2ff01] text-black px-4 py-2.5 flex items-center justify-between font-silkscreen text-xs font-bold shadow-[0_-4px_20px_rgba(194,255,1,0.4)]">
+          <div className="flex items-center gap-2"><span className="animate-pulse">►</span><span className="tracking-wider">{project.actionLabel || "VISIT LIVE APP"}</span></div>
           <div className="flex items-center gap-1 text-[10px] font-mono tracking-tight bg-black/10 px-2 py-0.5 rounded"><span>{project.host}</span><span className="group-hover:translate-x-1 transition-transform">↗</span></div>
-        </div>
+        </div>}
       </div>
       <div className="p-5 sm:p-6 flex flex-col justify-between flex-grow space-y-3">
         <div>
@@ -106,7 +124,7 @@ export default function ProjectsPage() {
           </div>
           <div className="font-space font-semibold text-sm sm:text-lg lg:text-xl text-white space-y-1 sm:space-y-1.5 md:text-right border-l-2 md:border-l-0 md:border-r-2 border-white/40 pl-3.5 sm:pl-4 md:pl-0 md:pr-6">
             <p className="hover:text-black transition-colors cursor-default">React.js · Next.js · TypeScript</p>
-            <p className="hover:text-black transition-colors cursor-default">PHP · Laravel · MySQL</p>
+            <p className="hover:text-black transition-colors cursor-default">PHP · Laravel · MySQL · Flutter </p>
             <p className="hover:text-black transition-colors cursor-default">Python · Flask · REST APIs</p>
             <p className="hover:text-black transition-colors cursor-default">Tailwind CSS · Node.js · Docker</p>
           </div>
