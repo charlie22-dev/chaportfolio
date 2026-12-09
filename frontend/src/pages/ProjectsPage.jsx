@@ -46,7 +46,9 @@ const fullStackProjects = [
    accent: "#ff4502", image: null, desc: "A Realtime Disaster Tracking System."
   },
   {
-    id: "AI Impact analysis", category: "backend", title: "AI Impact analysis for 2030 Machine learning", subtitle: ""
+    id: "AI Impact analysis", category: "backend", title: "AI Impact analysis for 2030 Machine learning", subtitle: "Machine learning prediction for AI impact for 2030",
+    tech: ["python", "IPYNB", "Google collab"], year: "2026", url: "", host:  "charlie22-dev.github.io", 
+    accent: "#0000, #ffff", image: null, desc: "A Machine learning prediction for AI Impact for 2030." 
   }
 ];
 
