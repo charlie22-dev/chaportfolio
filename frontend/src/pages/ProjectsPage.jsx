@@ -8,7 +8,7 @@ import { useTheme } from "../context/ThemeContext";
 const fullStackProjects = [
   {
     id: "lingoblob", category: "frontend", title: "LINGOBLOB", subtitle: "LANGUAGE LEARNING APP",
-    tech: ["Spanish Lessons", "Flashcards", "AI Tutor"], year: "2026", url: "https://github.com/charlie22-dev/languangeApp.git", host: "github.com/charlie22-dev", actionLabel: "VIEW SOURCE",
+    tech: ["Spanish Lessons", "Flashcards", "AI Tutor"], year: "2026", url: "https://github.com/charlie22-dev/languangeApp", host: "github.com/charlie22-dev", actionLabel: "VIEW SOURCE",
     accent: "#5965c7", image: "/images/Lingoblobdark.webp", lightImage: "/images/Lingobloblight.webp", imageFit: "contain",
     desc: "Learn Spanish through playful lessons, flashcard reviews, speaking practice, and an AI tutor. Track daily goals, learning streaks, and progress in one app."
   },
@@ -32,40 +32,44 @@ const fullStackProjects = [
   },
   {
     id: "Bookverse", category: "fullstack", title: "BOOKVERSE", subtitle: "Eccommerce app",
-    tech: ["Flutter", "Dart", "Python"], year: "2026", url: "https://github.com/charlie22-dev/Ecommerve_flutter.git", host: "github.com/charlie22-dev",
+    tech: ["Flutter", "Dart", "Python"], year: "2026", url: "https://github.com/charlie22-dev/Ecommerve_flutter", host: "github.com/charlie22-dev", actionLabel: "VIEW SOURCE",
     accent: "#F0E68C", image: null, desc: "A Flutter & Dart e-commerce mobile app with Python backend."
   },
   {
     id: "Sndrapark", category: "fullstack", title: "SNDRAPARK", subtitle: "Web-Based Smart Parking Reservation System",
-    tech: ["Php", "HTML5", "CSS3", "C++", "Arduino", "Mysql"], year: "2026", url: "https://github.com/charlie22-dev/sndara_for_caps.git", host: "charlie22-dev.github.io",
+    tech: ["Php", "HTML5", "CSS3", "C++", "Arduino", "Mysql"], year: "2026", url: "https://github.com/charlie22-dev/sndara_for_caps", host: "github.com/charlie22-dev", actionLabel: "VIEW SOURCE",
     accent: "#0000, #FFFF", image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=80", desc: "A parking reservation platform for a multi-floor car park. A driver reserves a specific bay before arriving and gets a barcode pass."
   },
   {
    id: "Aura", category: "fullstack", title: "AURA: ", subtitle: "Emergency app for disasters", 
-   tech: ["Django", "React.js", "Tailwind CSS", "Disaster Api" ], year: "2026", url:" ", host: "charlie22-dev.github.io",
+   tech: ["Django", "React.js", "Tailwind CSS", "Disaster Api" ], year: "2026", url: "", host: "",
    accent: "#ff4502", image: null, desc: "A Realtime Disaster Tracking System."
   },
   {
     id: "AI Impact analysis", category: "backend", title: "AI Impact analysis for 2030 Machine learning", subtitle: "Machine learning prediction for AI impact for 2030",
-    tech: ["python", "IPYNB", "Google collab"], year: "2026", url: "", host:  "charlie22-dev.github.io", 
+    tech: ["python", "IPYNB", "Google collab"], year: "2026", url: "https://github.com/charlie22-dev/AI_IMPACT_ANALYSIS", host: "github.com/charlie22-dev", actionLabel: "VIEW SOURCE",
     accent: "#0000, #ffff", image: null, desc: "A Machine learning prediction for AI Impact for 2030." 
   },
   {
     id: "Enrollment Systemm", category: "fullstack", title: "Digital Enrollment system",  subtitle: "digital Enrollment system",
-    tech: ["laravel", "React.js", "Tailwind CSS"], year: "2026", url: "", host: "charlie22-dev.github.io",
+    tech: ["laravel", "React.js", "Tailwind CSS"], year: "2026", url: "https://github.com/charlie22-dev/ENROLLMENT_SYSTEM", host: "github.com/charlie22-dev", actionLabel: "VIEW SOURCE",
     accent: "#ff4502", image: null, desc: 'Real time enrollment system.'
+  },
+  {
+    id: " ", category: " ", title: " ", 
   }
 ];
 
 function ProjectCard({ project }) {
   const { isDark } = useTheme();
   const previewImage = !isDark && project.lightImage ? project.lightImage : project.image;
+  const projectUrl = project.url?.trim() || "";
 
   return (
     <div
-      onClick={() => { sound.playClick(); if (project.url) window.open(project.url, "_blank"); }}
+      onClick={() => { sound.playClick(); if (projectUrl) window.open(projectUrl, "_blank"); }}
       onMouseEnter={() => sound.playHover()}
-      className={`group ${project.url ? "cursor-pointer" : "cursor-default"} flex flex-col justify-between bg-[#0e0e0e] rounded-2xl overflow-hidden border-2 border-[#1c1c1c] hover:border-[#c2ff01] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_35px_rgba(194,255,1,0.18)]`}
+      className={`group ${projectUrl ? "cursor-pointer" : "cursor-default"} flex flex-col justify-between bg-[#0e0e0e] rounded-2xl overflow-hidden border-2 border-[#1c1c1c] hover:border-[#c2ff01] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_35px_rgba(194,255,1,0.18)]`}
     >
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#070707] border-b border-[#222]">
         {previewImage
@@ -77,7 +81,7 @@ function ProjectCard({ project }) {
           <span className="font-silkscreen text-[9px] font-bold px-2.5 py-1 rounded shadow-md uppercase tracking-wider text-white" style={{ backgroundColor: project.accent || "#ff4502" }}>{project.category}</span>
           <span className="font-silkscreen text-[9px] font-bold px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-white/20 text-[#c2ff01]">● {project.year}</span>
         </div>
-        {project.url && <div className="absolute inset-x-0 bottom-0 z-20 transform translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out bg-[#c2ff01] text-black px-4 py-2.5 flex items-center justify-between font-silkscreen text-xs font-bold shadow-[0_-4px_20px_rgba(194,255,1,0.4)]">
+        {projectUrl && <div className="absolute inset-x-0 bottom-0 z-20 transform translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out bg-[#c2ff01] text-black px-4 py-2.5 flex items-center justify-between font-silkscreen text-xs font-bold shadow-[0_-4px_20px_rgba(194,255,1,0.4)]">
           <div className="flex items-center gap-2"><span className="animate-pulse">►</span><span className="tracking-wider">{project.actionLabel || "VISIT LIVE APP"}</span></div>
           <div className="flex items-center gap-1 text-[10px] font-mono tracking-tight bg-black/10 px-2 py-0.5 rounded"><span>{project.host}</span><span className="group-hover:translate-x-1 transition-transform">↗</span></div>
         </div>}
