@@ -42,7 +42,7 @@ const fullStackProjects = [
   },
   {
    id: "Aura", category: "fullstack", title: "AURA: ", subtitle: "Emergency app for disasters", 
-   tech: ["Django", "React.js", "Tailwind CSS", "Disaster Api" ], year: "2026", url: "", host: "",
+   tech: ["Django", "React.js", "Tailwind CSS", "Disaster Api" ], year: "2026", url: "", host: "github.com/charlie22-dev",
    accent: "#ff4502", image: null, desc: "A Realtime Disaster Tracking System."
   },
   {
@@ -56,7 +56,9 @@ const fullStackProjects = [
     accent: "#ff4502", image: null, desc: 'Real time enrollment system.'
   },
   {
-    id: " ", category: " ", title: " ", 
+    id: "Traffic App", category: "fullstack", title: "CommuteLive",  subtitle: " A free commute assistant for a small Philippine jeepney/bus pilot. The backend supports driver authentication, consented trips, GPS batches, occupancy, incidents and live vehicle JSON.", 
+    tech: ["Laravel", "Php", "Django", "Python"], year: "2026", url: "https://github.com/charlie22-dev/Traffic_App.git", host: "github.com/charlie22-dev", actionLabel: "VIEW SOURCE",
+    accent: "#fff", image: null, desc: "Real Time Commute Assistant."
   }
 ];
 
