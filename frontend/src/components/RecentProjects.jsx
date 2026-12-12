@@ -123,6 +123,21 @@ const projects = [
       'Worldwide City Search & Instant Weather Discovery',
       'Dynamic Responsive Design with Atmospheric Theme'
     ]
+  },
+  {
+    id: "BookVerse", 
+    index: "07",
+    label: "07 - BookVerse",
+    title: "BookVerse",
+    category: "Ecommerce Bookshop app",
+    tagline: "User Friendly Ecommerce BookShop.",
+    desc:  "A Flutter & Dart e-commerce mobile app with Python backend.",
+    url:   "https://github.com/charlie22-dev/Ecommerve_flutter",
+    host: "github.com/charlie22-dev",
+    tags: ["Flutter", "Python", "dart"], 
+    accent: "#f0e68c",
+    image: null,
+    features: null
   }
 ];
 
